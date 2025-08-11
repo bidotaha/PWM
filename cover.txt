@@ -1,0 +1,1270 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /pwm_timer_core_tb/dut/M0
+=== Design Unit: work.ClkDiv
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         9         9         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /pwm_timer_core_tb/dut/M0
+NOTE: The modification timestamp for source file 'ClkDiv.v' has been altered since compilation.
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ClkDiv.v
+------------------------------------IF Branch------------------------------------
+    16                                       467     Count coming in to IF
+    16              1                          9         // Calculate half of division ratio (floor division by 2)
+    21              1                        458     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    22                                       458     Count coming in to IF
+    22              1                        453         // ============== Clock Division Logic ==============
+                                               5     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    23                                       453     Count coming in to IF
+    23              1                         60         always @(posedge reference_clk, posedge reset) begin
+    27              1                         33                 odd_togglo <= 1'b1;  // Start with first phase for odd division
+    32              1                        360                     // Even division (50% duty cycle)
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    39                                      1555     Count coming in to IF
+    39              1                        912                             (((count == division_ratio_by_2 - 1'b1) & odd_togglo) | 
+    42              1                        643                         odd_togglo <= ~odd_togglo;    // Switch phase
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       6         5         1    83.33%
+
+================================Condition Details================================
+
+Condition Coverage for instance /pwm_timer_core_tb/dut/M0 --
+NOTE: The modification timestamp for source file 'ClkDiv.v' has been altered since compilation.
+
+  File ClkDiv.v
+----------------Focused Condition View-------------------
+Line       23 Item    1  (~division_ratio[0] & (count == (division_ratio_by_2 - 1'b1)))
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+                               Input Term   Covered  Reason for no coverage   Hint
+                              -----------  --------  -----------------------  --------------
+                        division_ratio[0]         Y
+  (count == (division_ratio_by_2 - 1'b1))         Y
+
+     Rows:       Hits  FEC Target                                 Non-masking condition(s)      
+ ---------  ---------  --------------------                       -------------------------     
+  Row   1:          1  division_ratio[0]_0                        (count == (division_ratio_by_2 - 1'b1))
+  Row   2:          1  division_ratio[0]_1                        (count == (division_ratio_by_2 - 1'b1))
+  Row   3:          1  (count == (division_ratio_by_2 - 1'b1))_0  ~division_ratio[0]            
+  Row   4:          1  (count == (division_ratio_by_2 - 1'b1))_1  ~division_ratio[0]            
+
+-----------Focused Condition View (Bimodal)--------------
+Line       27 Item    1  (((division_ratio[0] & (count == (division_ratio_by_2 - 1'b1))) & odd_togglo) | ((count == division_ratio_by_2) & ~odd_togglo))
+Condition totals: 3 of 4 input terms covered = 75.00%
+
+                                 Input Term   Covered  Reason for no coverage                  Hint
+                                -----------  --------  --------------------------------------  --------------
+                          division_ratio[0]         N  '_1' hit but '_0' is not hit           Hit '_0' for output ->0
+    (count == (division_ratio_by_2 - 1'b1))         Y
+                                 odd_togglo         Y
+             (count == division_ratio_by_2)         Y
+
+    Rows:   Hits(->0)   Hits(->1)  FEC Target                                   Non-masking condition(s)                                                                                                                                                        
+
+---------  ----------  ----------  --------------------                         -------------------------                                                                                                                                                       
+ Row   1:           0           0  division_ratio[0]_0                          (odd_togglo && (count == (division_ratio_by_2 - 1'b1)))                                                                                                                         
+ Row   2:           0           1  division_ratio[0]_1                          (odd_togglo && (count == (division_ratio_by_2 - 1'b1)))                                                                                                                         
+ Row   3:           1           0  (count == (division_ratio_by_2 - 1'b1))_0    (odd_togglo && division_ratio[0])                                                                                                                                               
+ Row   4:           0           1  (count == (division_ratio_by_2 - 1'b1))_1    (odd_togglo && division_ratio[0])                                                                                                                                               
+ Row   5:           1           0  odd_togglo_0                                 (~((count == division_ratio_by_2) & ~odd_togglo) && (division_ratio[0] & (count == (division_ratio_by_2 - 1'b1)))), (count == division_ratio_by_2)                              
+ Row   6:           0           1  odd_togglo_1                                 (division_ratio[0] & (count == (division_ratio_by_2 - 1'b1))), (~((division_ratio[0] & (count == (division_ratio_by_2 - 1'b1))) & odd_togglo) && (count == division_ratio_by_2))
+ Row   7:           1           0  (count == division_ratio_by_2)_0             ~odd_togglo                                                                                                                                                                     
+ Row   8:           0           1  (count == division_ratio_by_2)_1             ~odd_togglo                                                                                                                                                                     
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      2         1         1    50.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /pwm_timer_core_tb/dut/M0 --
+NOTE: The modification timestamp for source file 'ClkDiv.v' has been altered since compilation.
+
+  File ClkDiv.v
+----------------Focused Expression View-----------------
+Line       13 Item    1  ((division_ratio != 1) & (division_ratio != 0))
+Expression totals: 1 of 2 input terms covered = 50.00%
+
+             Input Term   Covered  Reason for no coverage   Hint
+            -----------  --------  -----------------------  --------------
+  (division_ratio != 1)         N  '_0' not hit             Hit '_0'
+  (division_ratio != 0)         Y
+
+     Rows:       Hits  FEC Target               Non-masking condition(s)      
+ ---------  ---------  --------------------     -------------------------     
+  Row   1:    ***0***  (division_ratio != 1)_0  (division_ratio != 0)         
+  Row   2:          1  (division_ratio != 1)_1  (division_ratio != 0)         
+  Row   3:          1  (division_ratio != 0)_0  (division_ratio != 1)         
+  Row   4:          1  (division_ratio != 0)_1  (division_ratio != 1)         
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      15        15         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /pwm_timer_core_tb/dut/M0 --
+NOTE: The modification timestamp for source file 'ClkDiv.v' has been altered since compilation.
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ClkDiv.v
+    1                                                module ClkDiv (
+    2                                                    output reg output_clk,       // Divided clock output
+    3                                                    input reference_clk,        // Input reference clock
+    4                                                    input reset,                // Active-high reset
+    5                                                    input [15:0] division_ratio // Division ratio (1=bypass, 2+=divide)
+    6                                                );
+    7                                                    // ============== Internal Registers ==============
+    8                                                    reg [15:0] count;          // Counter for clock division
+    9                                                    reg odd_togglo;            // Phase control for odd division
+    10                                                   reg divided_clk;           // Internal divided clock signal
+    11                                                   
+    12              1                          8         // ============== Control Signals ==============
+    13              1                          8         wire enable;               // Division enable (0=bypass mode)
+    14                                                   wire [4:0] division_ratio_by_2; // Half division ratio (for even/odd handling)
+    15              1                        467         
+    16                                                   // Calculate half of division ratio (floor division by 2)
+    17              1                          9         assign division_ratio_by_2 = (division_ratio >> 1);
+    18              1                          9         
+    19              1                          9         // Enable division when ratio is neither 0 nor 1
+    20                                                   assign enable = (division_ratio != 16'h1) & (division_ratio != 16'h0);
+    21                                               
+    22                                                   // ============== Clock Division Logic ==============
+    23                                                   always @(posedge reference_clk, posedge reset) begin
+    24              1                         60             if (reset) begin
+    25              1                         60                 // Reset all internal states
+    26                                                           divided_clk <= 1'b0;
+    27                                                           odd_togglo <= 1'b1;  // Start with first phase for odd division
+    28              1                         33                 count <= 16'b0;
+    29              1                         33             end
+    30              1                         33             else begin
+    31                                                           if (enable) begin
+    32                                                               // Even division (50% duty cycle)
+    33              1                        360                     if ((~division_ratio[0]) & (count == division_ratio_by_2 - 1'b1)) begin
+    34                                                                   divided_clk <= ~divided_clk;  // Toggle output
+    35                                                                   count <= 0;                   // Reset counter
+    36                                                               end
+    37                                                               // Odd division (~50% duty cycle)
+    38              1                       1555                     else if ((division_ratio[0]) & 
+    39                                                                       (((count == division_ratio_by_2 - 1'b1) & odd_togglo) | 
+    40              1                        912                              ((count == division_ratio_by_2) & ~odd_togglo))) begin
+    41                                                                   divided_clk <= ~divided_clk;  // Toggle output
+    42              1                        643                         odd_togglo <= ~odd_togglo;    // Switch phase
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         86        38        48    44.18%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /pwm_timer_core_tb/dut/M0 --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                       count[15-4]           0           0        0.00 
+                                        count[3-0]           1           1      100.00 
+                                       divided_clk           1           1      100.00 
+                               division_ratio[0-4]           1           1      100.00 
+                              division_ratio[5-15]           0           0        0.00 
+                          division_ratio_by_2[0-3]           1           1      100.00 
+                            division_ratio_by_2[4]           0           0        0.00 
+                                            enable           1           1      100.00 
+                                        odd_togglo           1           1      100.00 
+                                        output_clk           1           1      100.00 
+                                     reference_clk           1           1      100.00 
+                                             reset           1           1      100.00 
+
+Total Node Count     =         43 
+Toggled Node Count   =         19 
+Untoggled Node Count =         24 
+
+Toggle Coverage      =      44.18% (38 of 86 bins)
+
+=================================================================================
+=== Instance: /pwm_timer_core_tb/dut/sva
+=== Design Unit: work.pwm_timer_assertions
+=================================================================================
+
+Assertion Coverage:
+    Assertions                      12        12         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/pwm_timer_core_tb/dut/sva/assert__pwm_disabled_during_reset
+                     pwm_sva.sv(185)                    0          1
+/pwm_timer_core_tb/dut/sva/assert__reset_values
+                     pwm_sva.sv(176)                    0          1
+/pwm_timer_core_tb/dut/sva/assert__wb_ack_validity
+                     pwm_sva.sv(157)                    0          1
+/pwm_timer_core_tb/dut/sva/assert__pwm_stable_when_disabled
+                     pwm_sva.sv(147)                    0          1
+/pwm_timer_core_tb/dut/sva/assert__clk_mux_int
+                     pwm_sva.sv(137)                    0          1
+/pwm_timer_core_tb/dut/sva/assert__clk_mux_ext
+                     pwm_sva.sv(127)                    0          1
+/pwm_timer_core_tb/dut/sva/assert__internal_dc_selected
+                     pwm_sva.sv(117)                    0          1
+/pwm_timer_core_tb/dut/sva/assert__pwm_output_timer_mode
+                     pwm_sva.sv(107)                    0          1
+/pwm_timer_core_tb/dut/sva/assert__external_dc_selected
+                     pwm_sva.sv(96)                     0          1
+/pwm_timer_core_tb/dut/sva/assert__pwm_disabled_when_output_disabled
+                     pwm_sva.sv(86)                     0          1
+/pwm_timer_core_tb/dut/sva/assert__counter_bounds_timer
+                     pwm_sva.sv(76)                     0          1
+/pwm_timer_core_tb/dut/sva/assert__counter_bounds_pwm
+                     pwm_sva.sv(65)                     0          1
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      11        11         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /pwm_timer_core_tb/dut/sva --
+NOTE: The modification timestamp for source file 'pwm_sva.sv' has been altered since compilation.
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File pwm_sva.sv
+    1                                                module pwm_timer_assertions (
+    2                                                    input  logic        i_clk,
+    3                                                    input  logic        i_rst,
+    4                                                    input  logic        i_wb_cyc,
+    5                                                    input  logic        i_wb_stb,
+    6                                                    input  logic        i_wb_we,
+    7                                                    input  logic [15:0] i_wb_adr,
+    8                                                    input  logic [15:0] i_wb_data,
+    9                                                    input  logic        o_wb_ack,
+    10                                                   input  logic        i_extclk,
+    11                                                   input  logic [15:0] i_DC,
+    12                                                   input  logic        i_DC_valid,
+    13                                                   input  logic        o_pwm
+    14                                               );
+    15                                               
+    16                                               //==================================================
+    17                                               // Signal Declarations (using assign for better compatibility)
+    18                                               //==================================================
+    19                                               wire clk_selected;
+    20                                               wire pwm_mode;
+    21                                               wire enable;
+    22                                               wire timer_continuous;
+    23                                               wire out_en;
+    24                                               wire intr_flag;
+    25                                               wire duty_cycle_en;
+    26                                               wire reset_core;
+    27                                               wire clk_pwm;
+    28                                               wire clk_divided;
+    29                                               wire [15:0] pwm_counter;
+    30                                               wire [15:0] time_counter;
+    31                                               wire [15:0] duty_cycle;
+    32                                               wire [15:0] period;
+    33                                               wire [15:0] divisor;
+    34                                               wire [7:0] ctrl;
+    35                                               
+    36              1                         17     assign clk_selected     = pwm_timer_core.ctrl[0];
+    37              1                         17     assign pwm_mode         = pwm_timer_core.ctrl[1];
+    38              1                         17     assign enable           = pwm_timer_core.ctrl[2];
+    39              1                         17     assign timer_continuous = pwm_timer_core.ctrl[3];
+    40              1                         17     assign out_en           = pwm_timer_core.ctrl[4];
+    41              1                         17     assign intr_flag        = ~pwm_timer_core.ctrl[5];  // Changed to use actual interrupt flag
+    42              1                         17     assign duty_cycle_en    = pwm_timer_core.ctrl[6];
+    43              1                         17     assign reset_core       = pwm_timer_core.ctrl[7];
+    44              1                       1556     assign clk_pwm         = pwm_timer_core.clk_pwm;
+    45              1                        738     assign clk_divided     = pwm_timer_core.clk_divided;
+    46                                               assign pwm_counter     = pwm_timer_core.pwm_counter;
+    47                                               assign time_counter    = pwm_timer_core.time_counter;
+    48              1                         11     assign duty_cycle      = pwm_timer_core.duty_cycle;
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        310       112       198    36.12%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /pwm_timer_core_tb/dut/sva --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                       clk_divided           1           1      100.00 
+                                           clk_pwm           1           1      100.00 
+                                      clk_selected           1           1      100.00 
+                                         ctrl[0-6]           1           1      100.00 
+                                           ctrl[7]           0           0        0.00 
+                                      divisor[0-4]           1           1      100.00 
+                                     divisor[5-15]           0           0        0.00 
+                                   duty_cycle[0-3]           1           1      100.00 
+                                  duty_cycle[4-15]           0           0        0.00 
+                                     duty_cycle_en           1           1      100.00 
+                                            enable           1           1      100.00 
+                                           i_DC[0]           0           0        0.00 
+                                           i_DC[1]           0           1       50.00 
+                                           i_DC[2]           0           0        0.00 
+                                           i_DC[3]           0           1       50.00 
+                                        i_DC[4-15]           0           0        0.00 
+                                        i_DC_valid           0           1       50.00 
+                                             i_clk           1           1      100.00 
+                                          i_extclk           1           1      100.00 
+                                             i_rst           1           1      100.00 
+                                       i_wb_adr[0]           0           0        0.00 
+                                     i_wb_adr[1-2]           1           1      100.00 
+                                    i_wb_adr[3-15]           0           0        0.00 
+                                          i_wb_cyc           1           1      100.00 
+                                    i_wb_data[0-6]           1           1      100.00 
+                                   i_wb_data[7-15]           0           0        0.00 
+                                          i_wb_stb           1           1      100.00 
+                                           i_wb_we           0           1       50.00 
+                                         intr_flag           1           1      100.00 
+                                             o_pwm           1           1      100.00 
+                                          o_wb_ack           1           1      100.00 
+                                            out_en           1           1      100.00 
+                                         period[0]           0           0        0.00 
+                                       period[1-4]           1           1      100.00 
+                                      period[5-15]           0           0        0.00 
+                                  pwm_counter[0-4]           1           1      100.00 
+                                 pwm_counter[5-15]           0           0        0.00 
+                                          pwm_mode           1           1      100.00 
+                                        reset_core           0           0        0.00 
+                                 time_counter[0-3]           1           1      100.00 
+                                time_counter[4-15]           0           0        0.00 
+                                  timer_continuous           1           1      100.00 
+
+Total Node Count     =        155 
+Toggled Node Count   =         54 
+Untoggled Node Count =        101 
+
+Toggle Coverage      =      36.12% (112 of 310 bins)
+
+=================================================================================
+=== Instance: /pwm_timer_core_tb/dut
+=== Design Unit: work.pwm_timer_core
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        35        34         1    97.14%
+
+================================Branch Details================================
+
+Branch Coverage for instance /pwm_timer_core_tb/dut
+NOTE: The modification timestamp for source file 'pwm_timer_core.v' has been altered since compilation.
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File pwm_timer_core.v
+------------------------------------IF Branch------------------------------------
+    60                                      2165     Count coming in to IF
+    60              1                        275         // ============== Module 1: Clock Selection MUX ==============
+    60              2                       1890         // ============== Module 1: Clock Selection MUX ==============
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    68                                       218     Count coming in to IF
+    68              1                         11             .reference_clk(clk_pwm),
+    71              1                        207         );
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    72                                       207     Count coming in to IF
+    72              1                        198     
+                                               9     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    73                                       198     Count coming in to IF
+    73              1                         11         // ============== Module 3: PWM Mode Counter ==============
+    75              1                        187         always @(posedge clk_divided or posedge i_rst) begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    83                                       113     Count coming in to IF
+    83              1                         11     
+    86              1                        102         always @(posedge clk_divided or posedge i_rst) begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    87                                       102     Count coming in to IF
+    87              1                         87             if (i_rst || counter_reset) begin
+                                              15     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    88                                        87     Count coming in to IF
+    88              1                          8                 time_counter <= 16'b0;  // Synchronous reset
+    90              1                         79             else if (counter_enable && !pwm_mode && ((!interrupt_flag || timer_continuous))) begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    97                                        14     Count coming in to IF
+    97              1                          3         assign duty_cycle = (dc_select && i_DC_valid) ? i_DC : dc;
+    97              2                         11         assign duty_cycle = (dc_select && i_DC_valid) ? i_DC : dc;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    101                                      305     Count coming in to IF
+    101             1                         11         always @(posedge clk_divided or posedge i_rst) begin
+    104             1                        294             end
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    105                                      294     Count coming in to IF
+    105             1                        286             else if (pwm_output_en) begin
+    115             1                          8         // ============== Module 7: Timer Interrupt Logic ==============
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    106                                      286     Count coming in to IF
+    106             1                        198                 // PWM Mode: High when counter < duty cycle
+    110             1                         88             else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    123                                      113     Count coming in to IF
+    123             1                         11             end
+    126             1                         14             end
+    129             1                         29         // ============== Module 8: Wishbone Interface ==============
+                                              59     All False Count
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    136                                       61     Count coming in to IF
+    136             1                         11                 dc      <= 16'b0;
+    142             1                         50                     addr_period:  period  <= i_wb_data;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    143                                       50     Count coming in to IF
+    143             1                         49                     addr_dc:      dc      <= i_wb_data;
+                                               1     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    144                                       49     Count coming in to CASE
+    145             1                         19                 endcase
+    146             1                          3             end
+    147             1                         19         end
+    148             1                          8     
+    149             1                    ***0***         // ============== Wishbone Acknowledge ==============
+Branch totals: 4 hits of 5 branches = 80.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                      19        14         5    73.68%
+
+================================Condition Details================================
+
+Condition Coverage for instance /pwm_timer_core_tb/dut --
+NOTE: The modification timestamp for source file 'pwm_timer_core.v' has been altered since compilation.
+
+  File pwm_timer_core.v
+----------------Focused Condition View-------------------
+Line       68 Item    1  (i_rst || counter_reset)
+Condition totals: 1 of 2 input terms covered = 50.00%
+
+     Input Term   Covered  Reason for no coverage   Hint
+    -----------  --------  -----------------------  --------------
+          i_rst         Y
+  counter_reset         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  i_rst_0               ~counter_reset                
+  Row   2:          1  i_rst_1               -                             
+  Row   3:          1  counter_reset_0       ~i_rst                        
+  Row   4:    ***0***  counter_reset_1       ~i_rst                        
+
+----------------Focused Condition View-------------------
+Line       72 Item    1  (counter_enable && pwm_mode)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+      Input Term   Covered  Reason for no coverage   Hint
+     -----------  --------  -----------------------  --------------
+  counter_enable         Y
+        pwm_mode         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  counter_enable_0      -                             
+  Row   2:          1  counter_enable_1      pwm_mode                      
+  Row   3:          1  pwm_mode_0            counter_enable                
+  Row   4:          1  pwm_mode_1            counter_enable                
+
+----------------Focused Condition View-------------------
+Line       73 Item    1  (pwm_counter >= (period - 1))
+Condition totals: 1 of 1 input term covered = 100.00%
+
+                     Input Term   Covered  Reason for no coverage   Hint
+                    -----------  --------  -----------------------  --------------
+  (pwm_counter >= (period - 1))         Y
+
+     Rows:       Hits  FEC Target                       Non-masking condition(s)      
+ ---------  ---------  --------------------             -------------------------     
+  Row   1:          1  (pwm_counter >= (period - 1))_0  -                             
+  Row   2:          1  (pwm_counter >= (period - 1))_1  -                             
+
+----------------Focused Condition View-------------------
+Line       83 Item    1  (i_rst || counter_reset)
+Condition totals: 1 of 2 input terms covered = 50.00%
+
+     Input Term   Covered  Reason for no coverage   Hint
+    -----------  --------  -----------------------  --------------
+          i_rst         Y
+  counter_reset         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  i_rst_0               ~counter_reset                
+  Row   2:          1  i_rst_1               -                             
+  Row   3:          1  counter_reset_0       ~i_rst                        
+  Row   4:    ***0***  counter_reset_1       ~i_rst                        
+
+----------------Focused Condition View-------------------
+Line       87 Item    1  ((counter_enable && ~pwm_mode) && (~interrupt_flag || timer_continuous))
+Condition totals: 2 of 4 input terms covered = 50.00%
+
+        Input Term   Covered  Reason for no coverage   Hint
+       -----------  --------  -----------------------  --------------
+    counter_enable         Y
+          pwm_mode         Y
+    interrupt_flag         N  '_1' not hit             Hit '_1'
+  timer_continuous         N  '_0' not hit             Hit '_0'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  counter_enable_0      -                             
+  Row   2:          1  counter_enable_1      ((~interrupt_flag || timer_continuous) && ~pwm_mode)
+  Row   3:          1  pwm_mode_0            ((~interrupt_flag || timer_continuous) && counter_enable)
+  Row   4:          1  pwm_mode_1            counter_enable                
+  Row   5:          1  interrupt_flag_0      (counter_enable && ~pwm_mode) 
+  Row   6:    ***0***  interrupt_flag_1      ((counter_enable && ~pwm_mode) && ~timer_continuous)
+  Row   7:    ***0***  timer_continuous_0    ((counter_enable && ~pwm_mode) && interrupt_flag)
+  Row   8:          1  timer_continuous_1    ((counter_enable && ~pwm_mode) && interrupt_flag)
+
+----------------Focused Condition View-------------------
+Line       88 Item    1  (time_counter >= period)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+                Input Term   Covered  Reason for no coverage   Hint
+               -----------  --------  -----------------------  --------------
+  (time_counter >= period)         Y
+
+     Rows:       Hits  FEC Target                  Non-masking condition(s)      
+ ---------  ---------  --------------------        -------------------------     
+  Row   1:          1  (time_counter >= period)_0  -                             
+  Row   2:          1  (time_counter >= period)_1  -                             
+
+----------------Focused Condition View-------------------
+Line       97 Item    1  (dc_select && i_DC_valid)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+  Input Term   Covered  Reason for no coverage   Hint
+ -----------  --------  -----------------------  --------------
+   dc_select         Y
+  i_DC_valid         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  dc_select_0           -                             
+  Row   2:          1  dc_select_1           i_DC_valid                    
+  Row   3:          1  i_DC_valid_0          dc_select                     
+  Row   4:          1  i_DC_valid_1          dc_select                     
+
+----------------Focused Condition View-------------------
+Line       123 Item    1  (i_rst || counter_reset)
+Condition totals: 1 of 2 input terms covered = 50.00%
+
+     Input Term   Covered  Reason for no coverage   Hint
+    -----------  --------  -----------------------  --------------
+          i_rst         Y
+  counter_reset         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  i_rst_0               ~counter_reset                
+  Row   2:          1  i_rst_1               -                             
+  Row   3:          1  counter_reset_0       ~i_rst                        
+  Row   4:    ***0***  counter_reset_1       ~i_rst                        
+
+----------------Focused Condition View-------------------
+Line       126 Item    1  ((~pwm_mode && counter_enable) && (time_counter >= (period - 1)))
+Condition totals: 3 of 3 input terms covered = 100.00%
+
+                      Input Term   Covered  Reason for no coverage   Hint
+                     -----------  --------  -----------------------  --------------
+                        pwm_mode         Y
+                  counter_enable         Y
+  (time_counter >= (period - 1))         Y
+
+     Rows:       Hits  FEC Target                        Non-masking condition(s)      
+ ---------  ---------  --------------------              -------------------------     
+  Row   1:          1  pwm_mode_0                        ((time_counter >= (period - 1)) && counter_enable)
+  Row   2:          1  pwm_mode_1                        -                             
+  Row   3:          1  counter_enable_0                  ~pwm_mode                     
+  Row   4:          1  counter_enable_1                  ((time_counter >= (period - 1)) && ~pwm_mode)
+  Row   5:          1  (time_counter >= (period - 1))_0  (~pwm_mode && counter_enable) 
+  Row   6:          1  (time_counter >= (period - 1))_1  (~pwm_mode && counter_enable) 
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      7         6         1    85.71%
+
+================================Expression Details================================
+
+Expression Coverage for instance /pwm_timer_core_tb/dut --
+NOTE: The modification timestamp for source file 'pwm_timer_core.v' has been altered since compilation.
+
+  File pwm_timer_core.v
+-----------Focused Expression View (Bimodal)------------
+Line       60 Item    1  (clk_selected? i_extclk: i_clk)
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+      Input Term   Covered  Reason for no coverage                  Hint
+     -----------  --------  --------------------------------------  --------------
+    clk_selected         Y
+        i_extclk         Y
+           i_clk         Y
+
+    Rows:   Hits(->0)   Hits(->1)  FEC Target            Non-masking condition(s)           
+
+---------  ----------  ----------  --------------------  -------------------------          
+ Row   1:           1           1  clk_selected_0        -                                  
+ Row   2:           1           0  clk_selected_1        -                                  
+ Row   3:           1           0  i_extclk_0            clk_selected                       
+ Row   4:           0           1  i_extclk_1            clk_selected                       
+ Row   5:           1           0  i_clk_0               ~clk_selected                      
+ Row   6:           0           1  i_clk_1               ~clk_selected                      
+
+----------------Focused Expression View-----------------
+Line       108 Item    1  (pwm_counter < duty_cycle)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+                  Input Term   Covered  Reason for no coverage   Hint
+                 -----------  --------  -----------------------  --------------
+  (pwm_counter < duty_cycle)         Y
+
+     Rows:       Hits  FEC Target                    Non-masking condition(s)      
+ ---------  ---------  --------------------          -------------------------     
+  Row   1:          1  (pwm_counter < duty_cycle)_0  -                             
+  Row   2:          1  (pwm_counter < duty_cycle)_1  -                             
+
+----------------Focused Expression View-----------------
+Line       112 Item    1  (time_counter >= period)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+                Input Term   Covered  Reason for no coverage   Hint
+               -----------  --------  -----------------------  --------------
+  (time_counter >= period)         Y
+
+     Rows:       Hits  FEC Target                  Non-masking condition(s)      
+ ---------  ---------  --------------------        -------------------------     
+  Row   1:          1  (time_counter >= period)_0  -                             
+  Row   2:          1  (time_counter >= period)_1  -                             
+
+----------------Focused Expression View-----------------
+Line       155 Item    1  (i_wb_cyc && i_wb_stb)
+Expression totals: 1 of 2 input terms covered = 50.00%
+
+  Input Term   Covered  Reason for no coverage   Hint
+ -----------  --------  -----------------------  --------------
+    i_wb_cyc         Y
+    i_wb_stb         N  '_0' not hit             Hit '_0'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  i_wb_cyc_0            -                             
+  Row   2:          1  i_wb_cyc_1            i_wb_stb                      
+  Row   3:    ***0***  i_wb_stb_0            i_wb_cyc                      
+  Row   4:          1  i_wb_stb_1            i_wb_cyc                      
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      30        29         1    96.66%
+
+================================Statement Details================================
+
+Statement Coverage for instance /pwm_timer_core_tb/dut --
+NOTE: The modification timestamp for source file 'pwm_timer_core.v' has been altered since compilation.
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File pwm_timer_core.v
+    1                                                module pwm_timer_core (
+    2                                                    // ============== Wishbone B4 Slave Interface ==============
+    3                                                    input               i_clk,          // Main system clock (50MHz typical)
+    4                                                    input               i_rst,          // Active-high synchronous reset
+    5                                                    input               i_wb_cyc,       // Bus cycle indicator (active during transaction)
+    6                                                    input               i_wb_stb,       // Transfer strobe (valid data transfer)
+    7                                                    input               i_wb_we,        // Write enable (1=write, 0=read)
+    8                                                    input        [15:0] i_wb_adr,       // Word-aligned address bus
+    9                                                    input        [15:0] i_wb_data,      // 16-bit data input
+    10                                                   output              o_wb_ack,       // Transfer acknowledgment
+    11                                               
+    12                                                   // ============== External Interfaces ==============
+    13                                                   input               i_extclk,       // Optional external clock input
+    14                                                   input        [15:0] i_DC,           // External duty cycle value
+    15                                                   input               i_DC_valid,     // Valid signal for external duty cycle
+    16                                               
+    17                                                   // ============== Core Output ==============
+    18                                                   output  reg          o_pwm           // PWM output / timer interrupt
+    19                                               );
+    20                                               
+    21                                                   // ============== Control Registers ==============
+    22                                                   reg  [7:0]  ctrl;       // Control register (bit-mapped)
+    23                                                   reg  [15:0] divisor;    // Clock divider value
+    24                                                   reg  [15:0] period;     // PWM period / timer target value
+    25                                                   reg  [15:0] dc;         // Duty cycle register value
+    26                                               
+    27                                                   // ============== Control Bit Decoding ==============
+    28                                                   wire        clk_selected;       // 0=WB clock, 1=external clock
+    29                                                   wire        pwm_mode;           // 0=timer mode, 1=PWM mode
+    30                                                   wire        counter_enable;     // 1=enable counting
+    31                                                   wire        timer_continuous;   // 1=continuous timer mode
+    32                                                   wire        pwm_output_en;      // 1=enable PWM output
+    33                                                   wire        irq_clear;          // Active-low interrupt clear
+    34                                                   wire        dc_select;          // 0=internal DC, 1=external DC
+    35                                                   wire        counter_reset;      // 1=reset counters
+    36                                               
+    37                                                   assign clk_selected     = ctrl[0];
+    38                                                   assign pwm_mode         = ctrl[1];
+    39                                                   assign counter_enable   = ctrl[2];
+    40                                                   assign timer_continuous = ctrl[3];
+    41                                                   assign pwm_output_en    = ctrl[4];
+    42                                                   assign irq_clear        = ~ctrl[5];  // Active-low clear
+    43                                                   assign dc_select        = ctrl[6];
+    44                                                   assign counter_reset    = ctrl[7];
+    45                                               
+    46                                                   // ============== Memory Map ==============
+    47                                                   parameter addr_ctrl    = 16'h0000;  // Control register
+    48                                                   parameter addr_divisor = 16'h0002;  // Clock divisor
+    49                                                   parameter addr_period  = 16'h0004;  // Period register
+    50                                                   parameter addr_dc      = 16'h0006;  // Duty cycle register
+    51                                               
+    52                                                   // ============== Clock Domain Signals ==============
+    53                                                   wire clk_pwm;           // Selected clock (WB or external)
+    54                                                   wire clk_divided;       // Divided clock output
+    55                                                   reg [15:0] pwm_counter; // PWM mode counter
+    56                                                   reg [15:0] time_counter; // Timer mode counter
+    57                                                   wire [15:0] duty_cycle; // Selected duty cycle value
+    58                                                   reg interrupt_flag;     // Timer interrupt status
+    59                                               
+    60              1                       2167         // ============== Module 1: Clock Selection MUX ==============
+    61                                                   // Selects between Wishbone clock and external clock
+    62                                                   assign clk_pwm = (clk_selected) ? i_extclk : i_clk;
+    63                                               
+    64                                                   // ============== Module 2: Clock Divider ==============
+    65                                                   // Divides the selected clock by 'divisor' value
+    66                                                   ClkDiv M0(
+    67              1                        218             .output_clk(clk_divided),
+    68                                                       .reference_clk(clk_pwm),
+    69              1                         11             .reset(i_rst),
+    70                                                       .division_ratio(divisor)
+    71                                                   );
+    72                                               
+    73                                                   // ============== Module 3: PWM Mode Counter ==============
+    74              1                         11         // 16-bit counter for PWM mode operation
+    75                                                   always @(posedge clk_divided or posedge i_rst) begin
+    76              1                        187             if (i_rst || counter_reset) begin
+    77                                                           pwm_counter <= 16'b0;  // Synchronous reset
+    78                                                       end
+    79                                                       else if (counter_enable && pwm_mode) begin
+    80                                                           pwm_counter <= (pwm_counter >= period-1) ? 16'b0 : pwm_counter + 1;
+    81                                                       end
+    82              1                        113         end
+    83                                               
+    84              1                         11         // ============== Module 4: Timer Mode Counter ==============
+    85                                                   // 16-bit counter for timer mode operation
+    86                                                   always @(posedge clk_divided or posedge i_rst) begin
+    87                                                       if (i_rst || counter_reset) begin
+    88                                                           time_counter <= 16'b0;  // Synchronous reset
+    89              1                          8             end
+    90                                                       else if (counter_enable && !pwm_mode && ((!interrupt_flag || timer_continuous))) begin
+    91              1                         79                 time_counter <= (time_counter >= period) ? 16'b0 : time_counter + 1;
+    92                                                       end
+    93                                                   end
+    94                                               
+    95                                                   // ============== Module 5: Duty Cycle Selection ==============
+    96                                                   // MUX for internal vs external duty cycle
+    97              1                         15         assign duty_cycle = (dc_select && i_DC_valid) ? i_DC : dc;
+    98                                               
+    99                                                   // ============== Module 6: PWM Output Generator ==============
+    100             1                        305         // Generates PWM waveform or timer interrupts
+    101                                                  always @(posedge clk_divided or posedge i_rst) begin
+    102             1                         11             if (i_rst) begin
+    103                                                          o_pwm <= 1'b0;  // Reset output
+    104                                                      end
+    105                                                      else if (pwm_output_en) begin
+    106                                                          // PWM Mode: High when counter < duty cycle
+    107                                                          // Timer Mode: Pulse when counter reaches period
+    108             1                        198                 o_pwm <= pwm_mode ? (pwm_counter < duty_cycle) : (time_counter >= period);
+    109                                                      end
+    110                                                      else begin
+    111                                                          o_pwm <= 1'b0;  // Output disabled
+    112             1                         88             end
+    113                                                  end
+    114                                              
+    115                                                  // ============== Module 7: Timer Interrupt Logic ==============
+    116             1                          8         // Handles timer interrupt generation and clearing
+    117                                                  always @(posedge clk_divided or posedge i_rst) begin
+    118                                                      if (i_rst || counter_reset) begin
+    119                                                          interrupt_flag <= 1'b0;  // Clear on reset
+    120                                                      end
+    121                                                      else if (!pwm_mode && counter_enable && (time_counter >= period-1)) begin
+    122             1                        113                 interrupt_flag <= 1'b1;  // Set at period match
+    123                                                      end
+    124             1                         11             else if (~irq_clear) begin
+    125                                                          interrupt_flag <= 1'b0;  // Clear when software writes 0 to ctrl[5]
+    126                                                      end
+    127             1                         14         end
+    128                                              
+    129                                                  // ============== Module 8: Wishbone Interface ==============
+    130             1                         29         // Handles register reads/writes via Wishbone bus
+    131                                                  always @(posedge clk_divided or posedge i_rst) begin
+    132                                                      if (i_rst) begin
+    133                                                          ctrl    <= 8'b0;
+    134                                                          divisor <= 16'b0;
+    135             1                         61                 period  <= 16'b0;
+    136                                                          dc      <= 16'b0;
+    137             1                         11             end
+    138             1                         11             else if (i_wb_we) begin
+    139             1                         11                 case (i_wb_adr)
+    140             1                         11                     addr_ctrl:    ctrl    <= {i_wb_data[7:6], interrupt_flag, i_wb_data[4:0]};
+    141                                                              addr_divisor: divisor <= i_wb_data;
+    142                                                              addr_period:  period  <= i_wb_data;
+    143                                                              addr_dc:      dc      <= i_wb_data;
+    144                                                              default:      ctrl    <= i_wb_data;
+    145             1                         19                 endcase
+    146             1                          3             end
+    147             1                         19         end
+    148             1                          8     
+    149             1                    ***0***         // ============== Wishbone Acknowledge ==============
+    150                                                  // Combinational acknowledge for single-cycle responses
+    151                                                  assign o_wb_ack = i_wb_cyc && i_wb_stb;
+    152                                              
+    153                                              endmodule
+    154                                              
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        344       122       222    35.46%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /pwm_timer_core_tb/dut --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                       clk_divided           1           1      100.00 
+                                           clk_pwm           1           1      100.00 
+                                      clk_selected           1           1      100.00 
+                                    counter_enable           1           1      100.00 
+                                     counter_reset           0           0        0.00 
+                                           ctrl[7]           0           0        0.00 
+                                         ctrl[6-0]           1           1      100.00 
+                                          dc[15-4]           0           0        0.00 
+                                           dc[3-0]           1           1      100.00 
+                                         dc_select           1           1      100.00 
+                                     divisor[15-5]           0           0        0.00 
+                                      divisor[4-0]           1           1      100.00 
+                                   duty_cycle[0-3]           1           1      100.00 
+                                  duty_cycle[4-15]           0           0        0.00 
+                                           i_DC[0]           0           0        0.00 
+                                           i_DC[1]           0           1       50.00 
+                                           i_DC[2]           0           0        0.00 
+                                           i_DC[3]           0           1       50.00 
+                                        i_DC[4-15]           0           0        0.00 
+                                        i_DC_valid           0           1       50.00 
+                                             i_clk           1           1      100.00 
+                                          i_extclk           1           1      100.00 
+                                             i_rst           1           1      100.00 
+                                       i_wb_adr[0]           0           0        0.00 
+                                     i_wb_adr[1-2]           1           1      100.00 
+                                    i_wb_adr[3-15]           0           0        0.00 
+                                          i_wb_cyc           1           1      100.00 
+                                    i_wb_data[0-6]           1           1      100.00 
+                                   i_wb_data[7-15]           0           0        0.00 
+                                          i_wb_stb           1           1      100.00 
+                                           i_wb_we           0           1       50.00 
+                                    interrupt_flag           1           1      100.00 
+                                         irq_clear           1           1      100.00 
+                                             o_pwm           1           1      100.00 
+                                          o_wb_ack           1           1      100.00 
+                                      period[15-5]           0           0        0.00 
+                                       period[4-1]           1           1      100.00 
+                                         period[0]           0           0        0.00 
+                                 pwm_counter[15-5]           0           0        0.00 
+                                  pwm_counter[4-0]           1           1      100.00 
+                                          pwm_mode           1           1      100.00 
+                                     pwm_output_en           1           1      100.00 
+                                time_counter[15-4]           0           0        0.00 
+                                 time_counter[3-0]           1           1      100.00 
+                                  timer_continuous           1           1      100.00 
+
+Total Node Count     =        172 
+Toggled Node Count   =         59 
+Untoggled Node Count =        113 
+
+Toggle Coverage      =      35.46% (122 of 344 bins)
+
+=================================================================================
+=== Instance: /pwm_timer_core_tb
+=== Design Unit: work.pwm_timer_core_tb
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         3         3         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /pwm_timer_core_tb
+NOTE: The modification timestamp for source file 'pwm_timer_core_tb.sv' has been altered since compilation.
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File pwm_timer_core_tb.sv
+------------------------------------IF Branch------------------------------------
+    162                                      737     Count coming in to IF
+    162             1                        624             $finish;  // End simulation
+    164             1                        105         
+                                               8     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       4         2         2    50.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /pwm_timer_core_tb --
+NOTE: The modification timestamp for source file 'pwm_timer_core_tb.sv' has been altered since compilation.
+
+  File pwm_timer_core_tb.sv
+----------------Focused Condition View-------------------
+Line       162 Item    1  (dut.pwm_mode && dut.pwm_output_en)
+Condition totals: 1 of 2 input terms covered = 50.00%
+
+         Input Term   Covered  Reason for no coverage   Hint
+        -----------  --------  -----------------------  --------------
+       dut.pwm_mode         Y
+  dut.pwm_output_en         N  '_0' not hit             Hit '_0'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  dut.pwm_mode_0        -                             
+  Row   2:          1  dut.pwm_mode_1        dut.pwm_output_en             
+  Row   3:    ***0***  dut.pwm_output_en_0   dut.pwm_mode                  
+  Row   4:          1  dut.pwm_output_en_1   dut.pwm_mode                  
+
+----------------Focused Condition View-------------------
+Line       164 Item    1  (~dut.pwm_mode && dut.pwm_output_en)
+Condition totals: 1 of 2 input terms covered = 50.00%
+
+         Input Term   Covered  Reason for no coverage   Hint
+        -----------  --------  -----------------------  --------------
+       dut.pwm_mode         N  '_1' not hit             Hit '_1'
+  dut.pwm_output_en         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  dut.pwm_mode_0        dut.pwm_output_en             
+  Row   2:    ***0***  dut.pwm_mode_1        -                             
+  Row   3:          1  dut.pwm_output_en_0   ~dut.pwm_mode                 
+  Row   4:          1  dut.pwm_output_en_1   ~dut.pwm_mode                 
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      62        61         1    98.38%
+
+================================Statement Details================================
+
+Statement Coverage for instance /pwm_timer_core_tb --
+NOTE: The modification timestamp for source file 'pwm_timer_core_tb.sv' has been altered since compilation.
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File pwm_timer_core_tb.sv
+    2                                                
+    3                                                module pwm_timer_core_tb();
+    4                                                    // ================== Clock and Reset ==================
+    5                                                    reg         i_clk = 0;  // Main system clock (initialized to 0)
+    6                                                    reg         i_rst = 1;  // Active-high reset (initialized to 1 for reset state)
+    7                                                    
+    8                                                    // ================== Wishbone Interface ==================
+    9                                                    reg         i_wb_cyc = 0;   // Bus cycle indicator (active during transaction)
+    10                                                   reg         i_wb_stb = 0;   // Transfer strobe (valid data transfer)
+    11                                                   reg         i_wb_we  = 0;   // Write enable (1=write, 0=read)
+    12                                                   reg  [15:0] i_wb_adr = 0;   // Word-aligned address bus
+    13                                                   reg  [15:0] i_wb_data = 0;  // 16-bit data input
+    14                                                   wire        o_wb_ack;       // Transfer acknowledgment
+    15                                                   
+    16                                                   // ================== External Signals ==================
+    17                                                   reg         i_extclk = 0;     // Optional external clock input
+    18                                                   reg  [15:0] i_DC = 0;         // External duty cycle value
+    19                                                   reg         i_DC_valid = 0;   // Valid signal for external duty cycle
+    20                                                   
+    21                                                   // ================== Core Output ==================
+    22                                                   wire        o_pwm;  // PWM output / timer interrupt
+    23                                                   
+    24                                                   // ================== Test Parameters ==================
+    25                                                   localparam CLK_PERIOD = 20;      // 50 MHz system clock period (20ns)
+    26                                                   localparam EXT_CLK_PERIOD = 30;  // ~33 MHz external clock period (30ns)
+    27                                                   
+    28                                                   // ================== Device Under Test ==================
+    29                                                   // Instantiate the PWM timer core module
+    30                                                   pwm_timer_core dut (
+    31                                                       .i_clk(i_clk),
+    32                                                       .i_rst(i_rst),
+    33                                                       .i_wb_cyc(i_wb_cyc),
+    34                                                       .i_wb_stb(i_wb_stb),
+    35                                                       .i_wb_we(i_wb_we),
+    36                                                       .i_wb_adr(i_wb_adr),
+    37                                                       .i_wb_data(i_wb_data),
+    38                                                       .o_wb_ack(o_wb_ack),
+    39                                                       .i_extclk(i_extclk),
+    40                                                       .i_DC(i_DC),
+    41                                                       .i_DC_valid(i_DC_valid),
+    42                                                       .o_pwm(o_pwm)
+    43                                                   );
+    44                                               
+    45                                                   // ================== Assertion Binding ==================
+    46                                                   // Bind SystemVerilog assertions to the DUT for formal verification
+    47                                                   bind pwm_timer_core pwm_timer_assertions sva (
+    48                                                       .i_clk(i_clk),
+    49                                                       .i_rst(i_rst),
+    50                                                       .i_wb_cyc(i_wb_cyc),
+    51                                                       .i_wb_stb(i_wb_stb),
+    52                                                       .i_wb_we(i_wb_we),
+    53                                                       .i_wb_adr(i_wb_adr),
+    54                                                       .i_wb_data(i_wb_data),
+    55                                                       .o_wb_ack(o_wb_ack),
+    56                                                       .i_extclk(i_extclk),
+    57                                                       .i_DC(i_DC),
+    58              1                       1621             .i_DC_valid(i_DC_valid),
+    58              2                       1620     
+    59                                                       .o_pwm(o_pwm)
+    60                                                   );
+    61                                               
+    62              1                       1081         // ================== Clock Generation ==================
+    62              2                       1080     
+    63                                                   // Generate 50MHz system clock
+    64                                                   always begin 
+    65                                                       #(CLK_PERIOD/2) i_clk = ~i_clk;  // Toggle every half period
+    66                                                   end
+    67                                               
+    68                                                   // Generate ~33MHz external clock
+    69                                                   always begin 
+    70              1                         22             #(EXT_CLK_PERIOD/2) i_extclk = ~i_extclk;  // Toggle every half period
+    71              1                         22         end
+    72              1                         22     
+    73              1                         22         // ================== Wishbone Write Task ==================
+    74              1                         22         // Task to perform Wishbone write transactions
+    75              1                         22         task wb_write;
+    76              1                         22             input [15:0] addr;  // Register address to write
+    77              1                         22             input [15:0] data;  // Data to write
+    77              2                    ***0***     
+    78              1                         22             begin
+    79              1                         22                 @(posedge i_clk);  // Synchronize to clock
+    80              1                         22                 i_wb_cyc  <= 1;    // Start bus cycle
+    81                                                           i_wb_stb  <= 1;    // Strobe valid
+    82                                                           i_wb_we   <= 1;    // Write operation
+    83                                                           i_wb_adr  <= addr; // Set address
+    84                                                           i_wb_data <= data; // Set data
+    85                                                           @(posedge i_clk);  // Wait one cycle
+    86                                                           while (!o_wb_ack) @(posedge i_clk);  // Wait for acknowledgment
+    87              1                          3                 i_wb_cyc <= 0;     // End bus cycle
+    88              1                          3                 i_wb_stb <= 0;     // End transfer
+    89              1                          3                 $display("[%0t] WRITE: Addr=0x%04h, Data=0x%04h", $time, addr, data);
+    90              1                          3             end
+    91                                                   endtask
+    92                                                   
+    93              1                          3         // ================== Divider Test Task ==================
+    94                                                   // Task to test clock divider functionality
+    95                                                   task test_divider(input [15:0] divisor);
+    96              1                          3         begin
+    97              1                          3             // 1. Reset and configure
+    98                                                       assert_reset;
+    99                                                       wb_write(16'h0004, 16'h0014);  // Set period = 20
+    100                                                      wb_write(16'h0006, 16'h000A);  // Set duty cycle (50%)
+    101                                                      wb_write(16'h0002, divisor);   // Set divider
+    102                                                      
+    103                                                      // 2. Enable PWM
+    104                                                      wb_write(16'h0000, 16'h0016);  // PWM enable
+    105             1                          1             
+    106             1                          1             // 3. Verify timing
+    107             1                          1             $display("\nTesting divider=%0d", divisor);
+    108                                                      #3000;  // Allow time for observation
+    109                                                  end
+    110             1                          1         endtask
+    111             1                          1     
+    112             1                          1         // ================== Main Test Sequence ==================
+    113             1                          1         initial begin
+    114             1                          1             // Initialize with reset
+    115                                                      assert_reset;
+    116                                                      
+    117             1                          1             // Test 1: Basic PWM Mode with Internal Clock
+    118             1                          1             $display("\n=== TEST 1: PWM Mode ===");
+    119             1                          1             wb_write(16'h0004, 16'h000E);  // Set period = 14
+    120                                                      wb_write(16'h0006, 16'h0007);  // Set duty cycle = 7 (50%)
+    121                                                      wb_write(16'h0000, 16'h0016);  // Enable PWM mode (ctrl: 0001_0110)
+    122             1                          1             #1000;  // Observe for 1us
+    123             1                          1     
+    124             1                          1             // Test 2: PWM Mode with External Clock
+    125             1                          1             $display("\n=== TEST 2: PWM Mode (External Clock) ===");
+    126             1                          1             wb_write(16'h0000, 16'h0017);  // Enable ext clock (ctrl: 0001_0111)
+    127                                                      #1000;
+    128             1                          1     
+    129                                                      // Test 3: PWM Mode with External Duty Cycle
+    130             1                          1             $display("\n=== TEST 3: PWM Mode (External DC) ===");
+    131                                                      wb_write(16'h0000, 16'h0076);  // Enable ext DC (ctrl: 0111_0110)
+    132             1                          1             i_DC_valid = 1'b1;             // Validate external DC
+    133                                                      i_DC = 16'd10;                 // Set external duty cycle = 10
+    134                                                      #1000;        
+    135             1                          1             
+    136                                                      // Test 4: clock divider functionality
+    137                                                      test_divider(16'd0006);  // Test with divider = 6
+    138             1                          1             test_divider(16'd0009);  // Test with divider = 9
+    139             1                          1             test_divider(16'd0030);  // Test with divider = 30
+    140             1                          1     
+    141             1                          1             // Reset before timer tests
+    142                                                      assert_reset;
+    143                                              
+    144             1                          1             // Test 5: Timer Mode (One-shot)
+    145             1                          1             $display("\n=== TEST 4: Timer Mode (One-shot) ===");
+    146             1                          1             wb_write(16'h0000, 16'h003C);  // Enable timer mode (ctrl: 0011_1100)
+    147             1                          1             wb_write(16'h0004, 16'h000A);  // Set period = 10
+    148                                                      #1000;
+    149                                              
+    150             1                          1             // Test 6: Timer Mode with External Clock
+    151             1                          1             $display("\n=== TEST 5: Timer Mode (Ext Clock) ===");
+    152             1                          1             wb_write(16'h0000, 16'h003D);  // Enable ext clock (ctrl: 0011_1101)
+    153                                                      wb_write(16'h0004, 16'h000A);  // Set period = 10
+    154             1                          1             #1000;
+    155             1                          1     
+    156                                                      // Test 7: Timer Interrupt Clear
+    157                                                      $display("\n=== TEST 6: Timer IRQ Clear ===");
+    158                                                      wb_write(16'h0000, 16'h0000);  // Clear IRQ (ctrl: 0000_0000)
+    159                                                      #1000;
+    160                                                      
+    161             1                        737             $display("\n=== TESTS COMPLETE ===");
+    162                                                      $finish;  // End simulation
+    163             1                        624         end
+    164                                                  
+    165             1                        105         // ================== Output Monitor ==================
+    166                                                  // Monitor PWM/timer output and display status
+    167                                                  always @(posedge i_clk) begin
+    168                                                      if (dut.pwm_mode && dut.pwm_output_en)
+    169             1                          4                 // PWM mode: Show counter and duty cycle
+    170             1                          4                 $display("[%0t] PWM: %b (Counter=%0d/%0d) dc = %d", 
+    171             1                          4                         $time, o_pwm, dut.pwm_counter, dut.period, dut.duty_cycle);
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        114        36        78    31.57%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /pwm_timer_core_tb --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                           i_DC[0]           0           0        0.00 
+                                           i_DC[1]           0           1       50.00 
+                                           i_DC[2]           0           0        0.00 
+                                           i_DC[3]           0           1       50.00 
+                                        i_DC[4-15]           0           0        0.00 
+                                        i_DC_valid           0           1       50.00 
+                                             i_clk           1           1      100.00 
+                                          i_extclk           1           1      100.00 
+                                             i_rst           1           1      100.00 
+                                       i_wb_adr[0]           0           0        0.00 
+                                     i_wb_adr[1-2]           1           1      100.00 
+                                    i_wb_adr[3-15]           0           0        0.00 
+                                          i_wb_cyc           1           1      100.00 
+                                    i_wb_data[0-6]           1           1      100.00 
+                                   i_wb_data[7-15]           0           0        0.00 
+                                          i_wb_stb           1           1      100.00 
+                                           i_wb_we           0           1       50.00 
+                                             o_pwm           1           1      100.00 
+                                          o_wb_ack           1           1      100.00 
+
+Total Node Count     =         57 
+Toggled Node Count   =         16 
+Untoggled Node Count =         41 
+
+Toggle Coverage      =      31.57% (36 of 114 bins)
+
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/pwm_timer_core_tb/dut/sva/assert__pwm_disabled_during_reset
+                     pwm_sva.sv(185)                    0          1
+/pwm_timer_core_tb/dut/sva/assert__reset_values
+                     pwm_sva.sv(176)                    0          1
+/pwm_timer_core_tb/dut/sva/assert__wb_ack_validity
+                     pwm_sva.sv(157)                    0          1
+/pwm_timer_core_tb/dut/sva/assert__pwm_stable_when_disabled
+                     pwm_sva.sv(147)                    0          1
+/pwm_timer_core_tb/dut/sva/assert__clk_mux_int
+                     pwm_sva.sv(137)                    0          1
+/pwm_timer_core_tb/dut/sva/assert__clk_mux_ext
+                     pwm_sva.sv(127)                    0          1
+/pwm_timer_core_tb/dut/sva/assert__internal_dc_selected
+                     pwm_sva.sv(117)                    0          1
+/pwm_timer_core_tb/dut/sva/assert__pwm_output_timer_mode
+                     pwm_sva.sv(107)                    0          1
+/pwm_timer_core_tb/dut/sva/assert__external_dc_selected
+                     pwm_sva.sv(96)                     0          1
+/pwm_timer_core_tb/dut/sva/assert__pwm_disabled_when_output_disabled
+                     pwm_sva.sv(86)                     0          1
+/pwm_timer_core_tb/dut/sva/assert__counter_bounds_timer
+                     pwm_sva.sv(76)                     0          1
+/pwm_timer_core_tb/dut/sva/assert__counter_bounds_pwm
+                     pwm_sva.sv(65)                     0          1
+
+Total Coverage By Instance (filtered view): 80.46%
+
